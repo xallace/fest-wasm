@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/fest-core",
+    "crates/fest-wasm",
+]
+
+# Small, fast WASM for the browser (web/fest_wasm.wasm).
+# Symbol/debug stripping for the wasm32 target lives in .cargo/config.toml
+# (target-only rustflags), NOT here: `strip`/`panic` in this profile would also
+# change the host build-script hashes, and Windows Application Control blocks
+# freshly linked build_script_build.exe files (os error 4551).
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1

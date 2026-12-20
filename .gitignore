@@ -1,0 +1,15 @@
+# Rust build artifacts
+/target/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Keep prebuilt release WASM in web/
+!web/fest_wasm.wasm

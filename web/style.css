@@ -1,0 +1,300 @@
+/* Strength of Materials Lab (FEST-WASM) · app-specific layout rules only.
+   All colours, surfaces and type roles come from /design/xallace-ui.css tokens — zero raw hex/rgb literals. */
+
+body { overflow-x: clip; }
+
+/* Sticky right-hand controls on desktop, respecting header height */
+@media (min-width: 1061px) and (max-width: 1320px) {
+  :root { --app-header-offset: 132px; }
+}
+@media (min-width: 1061px) {
+  .control-col {
+    position: sticky;
+    top: var(--app-header-offset, 88px);
+  }
+}
+
+/* Sub-module selector strip inside Tabs 1–4 */
+.module-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.mod-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card-solid);
+  color: var(--text-muted);
+  font-family: var(--font-sub);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+.mod-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-main);
+  background: var(--bg-panel);
+}
+.mod-btn.active,
+.mod-btn[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+.mod-ch {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.mod-pid {
+  font-family: var(--font-small);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+.mod-btn.active .mod-pid,
+.mod-btn[aria-selected="true"] .mod-pid {
+  color: var(--text-muted);
+}
+
+/* Module title & reference chips */
+.module-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.module-head-text {
+  min-width: 0;
+  flex: 1 1 380px;
+}
+.module-desc {
+  margin-bottom: 0;
+  max-width: 78ch;
+}
+.module-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+/* Four-cell verdict strip with case-preserving engineering symbols */
+.verdict-strip.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+.v-kicker {
+  text-transform: none;
+}
+.v-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.v-unit {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.v-sub sub,
+.v-kicker sub,
+.plate-fig-label sub,
+.slider-head sub,
+.spec-table sub {
+  font-size: 0.74em;
+  line-height: 0;
+}
+
+/* Preserve exact symbol case (K_t, MPa, R_e) in figure labels */
+.plate-fig-label {
+  text-transform: none;
+}
+
+/* Responsive SVG plate stage (viewBox drives natural aspect ratio) */
+.plate-svg {
+  height: auto;
+  min-height: 260px;
+  background: var(--draw-paper);
+}
+
+/* Control panel: slider + synced numeric input */
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.section-head-row .section-label {
+  margin-bottom: 0;
+}
+.ctrl-row {
+  margin-bottom: 13px;
+}
+.ctrl-row:last-child {
+  margin-bottom: 0;
+}
+.slider-head {
+  align-items: center;
+  gap: 8px;
+}
+.slider-head .ctrl-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--text-muted);
+}
+.ctrl-val-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.num-input {
+  width: 78px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: right;
+  color: var(--accent);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 7px;
+  transition: border-color 150ms ease;
+}
+.num-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.ctrl-unit {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  min-width: 28px;
+}
+.field select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.check-row {
+  padding: 6px 0 2px;
+}
+.check-row .inline-check {
+  color: var(--text-main);
+}
+
+/* Issue stack below plate */
+#issues:empty {
+  display: none;
+}
+
+/* About view */
+.about-sheet {
+  max-width: 920px;
+  margin: 0 auto 16px;
+}
+.about-table thead th {
+  font-family: var(--font-small);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  padding: 6px 10px 8px 0;
+  text-align: left;
+}
+.about-table tbody th {
+  white-space: nowrap;
+  padding-right: 14px;
+}
+.about-table tbody td {
+  text-align: left;
+  padding: 8px 12px 8px 0;
+  white-space: nowrap;
+}
+.sources-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sources-list li {
+  position: relative;
+  padding-left: 15px;
+}
+.sources-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.sources-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* Breakpoints */
+@media (max-width: 1220px) {
+  .verdict-strip.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1060px) {
+  .control-col {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .app-header {
+    position: static;
+  }
+  .app-header .source-ref {
+    display: none;
+  }
+  .main-tabs {
+    border-radius: var(--radius-md);
+  }
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .verdict-strip.four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mod-btn {
+    flex: 1 1 calc(50% - 4px);
+    justify-content: flex-start;
+    padding: 6px 10px;
+  }
+  .plate-svg {
+    min-height: 220px;
+  }
+  .num-input {
+    width: 70px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mod-btn,
+  .num-input {
+    transition: none;
+  }
+}

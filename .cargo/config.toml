@@ -1,0 +1,4 @@
+# Target-only flags: strip all DWARF/name sections from the browser WASM.
+# Host build scripts and tests are unaffected.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "strip=symbols", "-C", "link-arg=--strip-all"]

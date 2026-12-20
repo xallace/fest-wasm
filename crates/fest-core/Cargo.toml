@@ -1,0 +1,8 @@
+[package]
+name = "fest-core"
+version = "0.2.0"
+edition = "2021"
+description = "Clean-room solid mechanics, elasticity, plasticity, and fatigue computation core"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }

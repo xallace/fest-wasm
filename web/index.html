@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/fonts/xallace-type.css">
+  <link rel="stylesheet" href="/design/xallace-ui.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strength of Materials Lab · Rust/WebAssembly Solid Mechanics Workbench</title>
+  <meta name="description" content="Interactive solid mechanics and fatigue lab powered by a clean-room Rust/WebAssembly engine: strain rosettes, Mohr's circle, Hooke's law, shaft loads, Ramberg–Osgood/Ludwik flow curves, yield criteria, Neuber notch factors and plasticity, static assessment, Basquin S–N curves and Haigh diagrams." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%230d1320%22/><line x1=%2212%22 y1=%2260%22 x2=%2288%22 y2=%2260%22 stroke=%22%2394a3b8%22 stroke-width=%225%22/><circle cx=%2250%22 cy=%2260%22 r=%2226%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%228%22/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="header-left">
+        <a href="https://xallace.github.io/#simulations" class="pill-btn back-chip" title="Back to the portfolio">← Portfolio</a>
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="2" y1="14" x2="22" y2="14" />
+            <line x1="12" y1="3" x2="12" y2="21" stroke-dasharray="2 2.2" stroke-width="1.3" />
+            <circle cx="13" cy="14" r="6.5" />
+            <circle cx="17.6" cy="9.4" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Strength of Materials Lab <span class="sub-tag">RUST · WASM</span></h1>
+          <p class="source-ref">Classical solid mechanics &amp; fatigue workbench · 11 modules · 13-op WebAssembly core</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <nav class="main-tabs" role="tablist" aria-label="Lab sections" id="main-tabs">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-group="stress">1 · Stress &amp; Strain</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-group="yield" tabindex="-1">2 · Loads &amp; Yield</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-group="notch" tabindex="-1">3 · Notches &amp; Proof</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-group="fatigue" tabindex="-1">4 · Fatigue</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-group="about" tabindex="-1">5 · About</button>
+        </nav>
+        <span class="chip info" id="wasm-status" role="status">WASM LOADING</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ==================== LAB (tabs 1–4) ==================== -->
+      <section class="view active" id="view-lab">
+        <div class="module-bar" role="tablist" aria-label="Modules in this section" id="module-bar"></div>
+
+        <div class="module-head">
+          <div class="module-head-text">
+            <h2 class="plate-heading" id="module-heading">Plane stress &amp; Mohr's circle</h2>
+            <p class="plate-prose module-desc" id="module-desc"></p>
+          </div>
+          <div class="module-meta" id="module-meta"></div>
+        </div>
+
+        <div class="split-layout">
+          <div class="stage-col">
+            <div class="verdict-strip four" id="verdicts" aria-live="polite"></div>
+
+            <div class="plate-card">
+              <div class="plate-card-head">
+                <span class="plate-fig-label" id="fig-label">FIG. 2 · MOHR'S STRESS CIRCLE</span>
+                <div class="plate-head-controls">
+                  <span class="plate-fig-note" id="fig-note">MPa</span>
+                  <button type="button" class="mini-btn" id="btn-export-svg" title="Download the figure as a light print SVG (black on white)">Export SVG</button>
+                </div>
+              </div>
+              <svg class="plate-canvas plate-svg" id="fig" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Engineering diagram of the active module"></svg>
+            </div>
+
+            <div class="issue-stack" id="issues" aria-live="polite"></div>
+          </div>
+
+          <aside class="control-col">
+            <div class="panel-card">
+              <div class="control-section">
+                <div class="section-label">Presets</div>
+                <div class="preset-grid" id="presets"></div>
+              </div>
+              <div class="control-section">
+                <div class="section-label">Inputs</div>
+                <div id="controls"></div>
+              </div>
+              <div class="control-section">
+                <div class="section-head-row">
+                  <div class="section-label">Readouts</div>
+                  <button type="button" class="mini-btn" id="btn-json" title="Download inputs and WASM results as JSON">Export JSON</button>
+                </div>
+                <div class="table-scroll"><table class="spec-table" id="readouts"></table></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== 5 · ABOUT ==================== -->
+      <section class="view" id="view-about">
+        <article class="panel-card about-sheet">
+          <h2 class="plate-heading large">What this lab computes</h2>
+          <p class="plate-prose">Eleven interactive modules cover classical solid mechanics, elastic–plastic notch analysis, static stress-category evaluation and high-cycle fatigue. Every numerical result is computed inside a clean-room Rust library compiled to a zero-import WebAssembly binary (<code>fest_wasm.wasm</code>, ~258 KB). The browser passes JSON through a single dispatch boundary and renders live engineering plates.</p>
+          <p class="plate-prose"><strong>Educational &amp; exploratory tool only:</strong> all reference alloy data are rounded nominal ranges for teaching. This application does not replace a certified design code, material test certificate or qualified stress analysis.</p>
+          <div class="table-scroll">
+            <table class="spec-table about-table" id="about-modules">
+              <thead><tr><th>Module</th><th>Method / Reference</th><th>WASM operation(s)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel-card about-sheet">
+          <h2 class="plate-heading">Sign conventions &amp; numerical rules</h2>
+          <ul class="plate-list">
+            <li>SI units throughout: stresses in MPa, dimensions in mm, strains in µm/m or %, forces in kN, moments in N·m. Angles are measured counter-clockwise from the +x axis (engineering shear γ<sub>xy</sub> = 2 ε<sub>xy</sub>).</li>
+            <li>Tension is positive. Principal stresses are sorted descending: σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ σ<sub>3</sub>.</li>
+            <li>Every status indicator pairs colour with an explicit status word (PASS, CHECK, FAIL, MET, NOT MET, ENDURANCE, FINITE). Default safety targets are illustrative and configurable where applicable.</li>
+            <li>Out-of-range inputs are either clamped with an explicit note or answered with a clear “no result” state; stale figures are never left on screen after a core error.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card about-sheet">
+          <h2 class="plate-heading">Primary scientific references</h2>
+          <div class="sources-footer-box">
+            <ul class="sources-list">
+              <li><strong>Mohr (1882):</strong> Graphic representation of plane stress and plane strain states (<em>Der Civilingenieur</em>, 28, pp. 113–156).</li>
+              <li><strong>Rankine (1858), Tresca (1864) &amp; von Mises (1913):</strong> Maximum normal stress, maximum shear stress and distortion-energy yield criteria.</li>
+              <li><strong>Ludwik (1909) &amp; Ramberg–Osgood (1943):</strong> Power-law strain hardening and three-parameter elastic–plastic stress–strain models (NACA TN-902).</li>
+              <li><strong>Kirsch (1898), Inglis (1913), Neuber (1937, 1958, 1961) &amp; Dixon–Strannigan (1964):</strong> Analytical stress concentrations, hyperbolic shallow/deep notch interpolation and local notch-root plasticity rules.</li>
+              <li><strong>Basquin (1910), Haigh (1917) &amp; Peterson (1959):</strong> Log-log finite-life S–N relation, mean-stress fatigue envelopes (Piecewise, Goodman, Gerber, Soderberg) and notch fatigue sensitivity.</li>
+              <li><strong>Reference alloy catalog:</strong> Ten independently compiled generic engineering alloys with nominal rounded properties for comparative study; verify actual material data against supplier certificates <span class="chip not-verified">not verified</span>.</li>
+            </ul>
+            <p class="sources-note">All formulas are clean-room implementations of classical continuum-mechanics relations; no copyrighted tables or figures are reproduced.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Model checks: <code>node tests/verify.mjs</code> — tests the app's own formulas, not conformity with any standard.</span>
+      <span>Strength of Materials Lab · <a href="https://xallace.github.io" target="_blank" rel="noopener noreferrer">xallace.github.io</a></span>
+    </footer>
+  </div>
+
+  <script src="model.js"></script>
+  <script src="wasm-client.js"></script>
+  <script src="diagrams.js"></script>
+  <script src="app.js"></script>
+  <script src="/fonts/xallace-type.js" defer></script>
+</body>
+</html>
